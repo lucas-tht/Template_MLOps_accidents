@@ -1,5 +1,0 @@
-outs:
-- md5: 56b974e871e71fb9edf660e6fe50b3ed
-  size: 327224001
-  hash: md5
-  path: trained_model.joblib

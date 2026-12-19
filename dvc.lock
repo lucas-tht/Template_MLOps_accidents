@@ -1,0 +1,53 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/data/make_dataset.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 90c3e04bb8fa1558eb70f9096b5b6010.dir
+      size: 31082914
+      nfiles: 4
+    - path: src/data/make_dataset.py
+      hash: md5
+      md5: fb0c9baa6a55e60c753b243a2c634fc1
+      size: 8707
+    outs:
+    - path: data/preprocessed
+      hash: md5
+      md5: 6e9434b6815190d2db38c2d5fb6ce1d5.dir
+      size: 5983890
+      nfiles: 4
+  train:
+    cmd: python src/models/train_model.py
+    deps:
+    - path: data/preprocessed
+      hash: md5
+      md5: 6e9434b6815190d2db38c2d5fb6ce1d5.dir
+      size: 5983890
+      nfiles: 4
+    - path: src/models/train_model.py
+      hash: md5
+      md5: c3d2d167eafb9a16030bcf79d0d95432
+      size: 748
+    outs:
+    - path: models/trained_model.joblib
+      hash: md5
+      md5: 3517d20665475f9222e4eb973d3854a8
+      size: 327582801
+  evaluation:
+    cmd: python src/models/evaluate_model.py
+    deps:
+    - path: models/trained_model.joblib
+      hash: md5
+      md5: 3517d20665475f9222e4eb973d3854a8
+      size: 327582801
+    - path: src/models/evaluate_model.py
+      hash: md5
+      md5: 65d1f5754404f287ba753d7a6e2d59af
+      size: 831
+    outs:
+    - path: metrics/accuracy.json
+      hash: md5
+      md5: 3c97ec0d5e64c95be8cc313ecdeb4a23
+      size: 32
